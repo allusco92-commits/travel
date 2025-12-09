@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Explora Mundo - Agencia de Viajes</title>
+  <meta name="description" content="Explora destinos, paquetes y experiencias. Reserva tu próxima aventura con Explora Mundo." />
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#f59e0b;
+      --bg:#f7fafc;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --radius:12px;
+      --maxwidth:1100px;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width:var(--maxwidth);
+      margin:32px auto;
+      padding:0 20px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;}
+    .logo{
+      width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#efb84b,#d97706);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;
+      box-shadow: var(--shadow);
+    }
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a.cta{background:var(--accent);color:white;padding:8px 14px;border-radius:8px;text-decoration:none}
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+      align-items:center;
+      margin:28px 0 40px;
+      background:linear-gradient(180deg, rgba(245,158,11,0.06), transparent);
+      padding:26px;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero h1{font-size:28px;margin:0 0 8px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero .actions{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+    .btn.primary{background:var(--accent);color:white}
+    .btn.ghost{border:1px solid #e6e6e6;background:transparent;color:var(--muted)}
+
+    /* destinos */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      min-height:220px;
+    }
+    .card img{width:100%;height:140px;object-fit:cover;display:block}
+    .card .body{padding:12px;flex:1;display:flex;flex-direction:column}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .meta{color:var(--muted);font-size:13px;margin-bottom:10px}
+    .price{margin-top:auto;font-weight:700;color:#0f172a}
+
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:34px 0}
+    .feature{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* comentarios y contacto */
+    .split{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:920px){ .hero{grid-template-columns:1fr 420px} .split{grid-template-columns:1fr 360px} header nav{display:block} }
+
+    footer{margin:48px 0 20px;text-align:center;color:var(--muted);font-size:14px}
+    /* small */
+    .small{font-size:13px;color:var(--muted)}
+
+    /* filtros y busqueda */
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .controls input[type="search"], .controls select {
+      padding:10px 12px;border-radius:10px;border:1px solid #e5e7eb;background:white; min-width:180px;
+    }
+    /* sabian que ninguno de estos comentarios afecta al código? */
+    form label{display:block;margin-bottom:6px;font-weight:600}
+    form input, form textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6;margin-bottom:12px;
+    }
+    .error{color:#b91c1c;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">EM</div>
+        <div>
+          <div style="font-weight:700">Explora Mundo</div>
+          <div class="small">Viajes - Experiencias - Tráfico de almas</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <a href="#destinos">Destinos</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#contacto" class="cta">Reservar</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Encuentra tu próxima aventura</h1>
+        <p>Paquetes, escapadas y experiencias diseñadas para todos los gustos. Personaliza tu viaje y reserva en minutos.</p>
+
+        <div class="controls" style="margin-top:14px">
+          <input id="search" type="search" placeholder="Buscar destino, e.g. Perú, Legolandia..." aria-label="Buscar destino">
+          <select id="filter-type" aria-label="Filtrar tipo">
+            <option value="all">Todos los tipos</option>
+            <option value="playa">Playa</option>
+            <option value="montaña">Montaña</option>
+            <option value="urbano">Urbano</option>
+          </select>
+          <button class="btn primary" id="searchBtn">Buscar</button>
+          <a href="#destinos" class="btn ghost">Ver destinos</a>
+        </div>
+
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch">
+        <div style="background:white;padding:14px;border-radius:10px;box-shadow:var(--shadow);">
+          <strong>Promoción:</strong>
+          <div class="small">10% descuento en reservas de más de 7 noches</div>
+        </div>
+        <div style="background:white;padding:14px;border-radius:10px;box-shadow:var(--shadow);text-align:center">
+          <div style="font-weight:700;font-size:20px">Soporte 24/7</div>
+          <div class="small">+591 765 742 96</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINOS -->
+    <section id="destinos" aria-labelledby="destinos-title">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 id="destinos-title">Destinos destacados</h2>
+        <div class="small">Encuentra tu próxima escapada</div>
+      </div>
+
+      <div class="grid" id="destinationsGrid">
+        <!-- parajes que te gustará visitar... ¿o no?
+         psdta. ¿POR QUÉ NADIE ME DIJO QUE PUEDO PONER IMAGENES DIRECTAMENTE DE INTERNET SIN NECESIDAD DE DESCARGARLAS? -->
+        <article class="card" data-type="playa" data-name="Maldivas">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Playa con aguas turquesa">
+          <div class="body">
+            <h3>Maldivas</h3>
+            <div class="meta">Playa - 7 noches - Paquete todo incluido</div>
+            <div class="price">$3,99</div>
+          </div>
+        </article>
+
+        <article class="card" data-type="montaña" data-name="Patagonia">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="Montañas nevadas">
+          <div class="body">
+            <h3>Patagonia</h3>
+            <div class="meta">Montaña - 6 noches - Invocar a una antigua entidad del 7 anillo del infierno</div>
+            <div class="price">$666.66</div>
+          </div>
+        </article>
+
+        <article class="card" data-type="urbano" data-name="Tokio">
+          <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" alt="Ciudad de noche con luces">
+          <div class="body">
+            <h3>CererezaLandia</h3>
+            <div class="meta">Urbano - 5 noites com Alfredo - Cacería humana</div>
+            <div class="price">$1,050</div>
+          </div>
+        </article>
+
+        <article class="card" data-type="playa" data-name="Bali">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop" alt="Templo en Bali y playa">
+          <div class="body">
+            <h3>Bali</h3>
+            <div class="meta">Playa - five nights...at Freddys - Sacrificios humanos</div>
+            <div class="price">$980</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES --> 
+    <section class="features" aria-label="Características">
+      <div class="feature">
+        <h4>Viajes a medida</h4>
+        <p class="small">Viaja donde y cuando quieras, excepto los días 32 de cada mes.</p>
+      </div>
+      <div class="feature">
+        <h4>Soporte local</h4>
+        <p class="small">Guías y soporte 24/7 excepto si el equipo te abandona en medio de algún bosque que visitaremos por ahí.</p>
+      </div>
+      <div class="feature">
+        <h4>Mejor precio</h4>
+        <p class="small">Ofertas y paquetes con precios monstruosamente elevados.</p>
+      </div>
+    </section>
+
+    <!-- testimonios 100% real no fake -->
+    <section class="split" style="gap:20px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h3>Comentarios</h3>
+        <div class="card" style="padding:16px">
+          <p style="margin:0 0 8px">"¡RECHAZO MI HUMANIDAD JOJO!"</p>
+          <div class="small">— Dio Brando.</div>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <p style="margin:0 0 8px">"Un niño voló sobre mí y voló un auto con su rasho laser."</p>
+          <div class="small">— NPC 1</div>
+        </div>
+      </div>
+
+      <aside id="contacto" aria-labelledby="contacto-title">
+        <h3 id="contacto-title">Reserva / Contacto</h3>
+        <form id="contactForm" novalidate>
+          <label for="name">Nombre</label>
+          <input id="name" name="name" required placeholder="Tu nombre">
+
+          <label for="email">Correo</label>
+          <input id="email" name="email" type="email" required placeholder="tu@correo.com">
+
+          <label for="dest">Destino</label>
+          <input id="dest" name="dest" placeholder="Destino de interés (p. ej. PolnareffLand)">
+
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" rows="4" placeholder="Mi gato acaba de arañarme nmmen"></textarea>
+
+          <div id="formError" class="error" role="alert" aria-live="polite" style="display:none"></div>
+
+          <button type="submit" class="btn primary" style="width:100%">Enviar solicitud</button>
+        </form>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© <strong>Explora Mundo</strong> — ¿Cuál es la raíz cuadrada de un pez? Ahora estoy triste /div>
+      <div class="small">Calle falsa 123 · Tel: +591 76574296 · <a href="allusco92@gmail.com">allusco92@gmail.com/a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Interacción: filtro y búsqueda simple.lolsuperman
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('search');
+    const filterSelect = document.getElementById('filter-type');
+    const grid = document.getElementById('destinationsGrid');
+    const cards = Array.from(grid.querySelectorAll('.card'));
+
+    function filterCards(){
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const type = filterSelect.value;
+      cards.forEach(card=>{
+        const name = card.dataset.name.toLowerCase();
+        const t = card.dataset.type;
+        const matchesQuery = !q || name.includes(q);
+        const matchesType = type === 'all' || t === type;
+        card.style.display = (matchesQuery && matchesType) ? '' : 'none';
+      });
+    }
+
+    searchBtn.addEventListener('click', filterCards);
+    searchInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); filterCards(); }});
+
+    // por eso la gente pienza que soy retrasado
+    const contactForm = document.getElementById('contactForm');
+    const formError = document.getElementById('formError');
+
+    contactForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      formError.style.display = 'none';
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+
+      // validación básica
+      if(!name || !email){
+        formError.textContent = 'Por favor completa tu nombre y correo.';
+        formError.style.display = '';
+        return;
+      }
+      // no estoy loco lo juro
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRe.test(email)){
+        formError.textContent = 'Ingresa un correo válido.';
+        formError.style.display = '';
+        return;
+      }
+
+      // final final xd al fin
+      contactForm.querySelector('button[type="submit"]').textContent = 'Enviando...';
+      setTimeout(()=>{
+        contactForm.reset();
+        contactForm.querySelector('button[type="submit"]').textContent = 'Enviar solicitud';
+        alert('Solicitud enviada. Te contactaremos pronto.');
+      }, 900);
+    });
+  </script>
+</body>
+</html>
